@@ -1,0 +1,253 @@
+.page {
+  padding-block-start: var(--site-header-offset);
+  background: var(--landing-paper);
+  color: var(--landing-green);
+}
+
+.wrap {
+  width: min(90rem, 100%);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 2.5rem 3rem;
+}
+
+.intro {
+  display: grid;
+  align-items: end;
+  gap: 1rem;
+}
+
+.pageLabel {
+  margin-block-end: 1rem;
+  color: var(--landing-bronze);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.intro h1 {
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 8.8vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.052em;
+}
+
+.summary p {
+  max-width: 38ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.actions,
+.visit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.actions {
+  margin-block-start: 1.5rem;
+}
+
+.primary,
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.primary {
+  justify-content: space-between;
+  padding-inline: 1rem;
+  border-radius: 0.25rem;
+  background: var(--landing-green);
+  color: var(--landing-paper);
+}
+
+.primary:hover {
+  background: var(--color-ink);
+}
+
+.primary svg,
+.textLink svg {
+  flex: none;
+}
+
+.textLink {
+  text-decoration: underline;
+  text-decoration-color: var(--landing-line);
+  text-underline-offset: 0.28em;
+}
+
+.textLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.sitePhoto {
+  min-width: 0;
+}
+
+.sitePhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.sitePhoto figcaption,
+.legal {
+  margin-block-start: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.sitePhoto figcaption {
+  color: var(--landing-bronze);
+}
+
+.company,
+.offices {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 3rem;
+}
+
+.company h2,
+.offices h2,
+.visit h2 {
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  line-height: 1.05;
+}
+
+.company p {
+  max-width: 56ch;
+  margin-block-end: 0.75rem;
+  text-wrap: pretty;
+}
+
+.offices {
+  border-top: 1px solid var(--landing-line);
+}
+
+.offices li {
+  display: grid;
+  grid-template-columns: minmax(6.25rem, 0.45fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--landing-line);
+}
+
+.offices li:first-child {
+  padding-block-start: 0;
+}
+
+.offices h3,
+.offices address {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.offices address {
+  font-style: normal;
+}
+
+.offices address span {
+  display: block;
+}
+
+.footer {
+  padding-block: 2rem 1.25rem;
+  background: var(--landing-green);
+  color: var(--landing-paper);
+}
+
+.visit {
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block-end: 2rem;
+}
+
+.visit p {
+  margin-block-start: 0.75rem;
+}
+
+.visit .primary {
+  background: var(--landing-paper);
+  color: var(--landing-green);
+}
+
+.visit .primary:hover {
+  background: var(--color-ivory);
+}
+
+.visit .primary:focus-visible {
+  outline-color: var(--landing-paper);
+}
+
+.legal {
+  margin: 0;
+  padding-block-start: 1rem;
+  border-top: 1px solid rgb(247 242 232 / 0.28);
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    gap: 2.25rem;
+    padding-block: 3.5rem 4rem;
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 3rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(3.5rem, 5.3vw, 5rem);
+  }
+
+  .summary {
+    padding-block-end: 0.25rem;
+  }
+
+  .sitePhoto img {
+    aspect-ratio: 2.45;
+  }
+
+  .company,
+  .offices {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: 3rem;
+    padding-block: 4rem;
+  }
+
+  .footer {
+    padding-block: 3rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro > div {
+    animation: enter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .intro > div + div {
+    animation-delay: 70ms;
+  }
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(0.625rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

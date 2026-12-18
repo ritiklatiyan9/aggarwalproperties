@@ -1,0 +1,308 @@
+.rail {
+  --journey-screen: calc(100svh - var(--site-header-offset));
+  border-block: 1px solid var(--landing-line);
+  background: var(--color-ivory);
+  color: var(--landing-green);
+}
+
+.rail[data-scroll] {
+  min-height: calc(var(--journey-screen) + 92svh);
+}
+
+.stage {
+  --ticket-fold: 0;
+  --ticket-opacity: 1;
+  --key-opacity: 0;
+  --key-turn: 0;
+  --home-reveal: 0;
+}
+
+.inner {
+  display: grid;
+  grid-template-areas: 'title' 'art' 'reading';
+  align-content: center;
+  gap: 1.25rem;
+  width: min(100%, 90rem);
+  margin-inline: auto;
+  padding: 2.5rem var(--site-gutter);
+}
+
+.heading {
+  grid-area: title;
+  font-size: clamp(2.125rem, 4.4vw, 3.75rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.art {
+  grid-area: art;
+  min-width: 0;
+}
+
+.scene {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 1.55;
+  container-type: inline-size;
+  border: 1px solid var(--landing-line);
+  background: #e6e3d8;
+}
+
+.art figcaption {
+  margin-block-start: 0.75rem;
+  color: var(--landing-bronze);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.plan {
+  position: absolute;
+  inset: 8% 12% 8% 24%;
+  display: grid;
+  place-items: center;
+  padding: 4%;
+  border: 1px solid var(--landing-line);
+  background: var(--landing-paper);
+  color: #657165;
+  pointer-events: none;
+  transform: rotate(5deg);
+}
+
+.plan svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ticket {
+  position: absolute;
+  bottom: 18%;
+  left: 9%;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 23%);
+  width: min(79%, 26rem);
+  border: 1px solid var(--landing-line);
+  background: var(--landing-paper);
+  box-shadow: 0 0.5rem 1.25rem rgb(20 30 24 / 0.12);
+  opacity: var(--ticket-opacity);
+  transform: perspective(720px) translateY(calc(var(--ticket-fold) * -1.5rem)) rotateZ(-5deg) rotateY(calc(var(--ticket-fold) * -36deg));
+}
+
+.ticketMain {
+  display: grid;
+  gap: 0.5rem;
+  padding: clamp(0.75rem, 3.6cqw, 1.5rem);
+}
+
+.ticketBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.6875rem, 2.35cqw, 0.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ticketBrand svg {
+  flex: none;
+  width: 1.25rem;
+  color: var(--landing-bronze);
+}
+
+.ticketTitle {
+  font-family: var(--font-display);
+  font-stretch: 87.5%;
+  font-size: clamp(1.25rem, 5.7cqw, 2.625rem);
+  line-height: 1;
+}
+
+.ticketLocation,
+.ticketStub {
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.ticketStub {
+  display: grid;
+  place-items: center;
+  border-inline-start: 1px dashed var(--landing-bronze);
+  background: var(--color-ivory);
+  color: var(--landing-bronze);
+  font-weight: 600;
+  transform: perspective(400px) rotateY(calc(var(--ticket-fold) * 68deg));
+  transform-origin: left center;
+}
+
+.key {
+  position: absolute;
+  bottom: 18%;
+  left: 10%;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: min(65%, 20rem);
+  padding: clamp(1rem, 4cqw, 2rem);
+  border: 1px solid var(--landing-line);
+  background: var(--landing-paper);
+  color: var(--landing-green);
+  font-size: clamp(0.875rem, 3cqw, 1.125rem);
+  font-weight: 600;
+  opacity: var(--key-opacity);
+  transform: translateY(calc((1 - var(--key-opacity)) * 0.75rem));
+}
+
+.key svg {
+  width: clamp(2rem, 9cqw, 4rem);
+  height: auto;
+  transform: rotate(calc(var(--key-turn) * 18deg));
+}
+
+.home {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  opacity: var(--home-reveal);
+  transform: translateY(calc((1 - var(--home-reveal)) * 0.75rem));
+}
+
+.reading {
+  grid-area: reading;
+  min-width: 0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block-start: 1px solid var(--landing-line);
+}
+
+.controls button {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem;
+  border-block-end: 1px solid var(--landing-line);
+  color: var(--landing-green);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.controls button:hover,
+.controls button[aria-current='step'] {
+  background: var(--landing-paper);
+}
+
+.controls button[aria-current='step'] {
+  border-block-end-color: var(--landing-green);
+}
+
+.controls button:focus-visible {
+  outline-offset: -3px;
+}
+
+.controls button svg {
+  display: none;
+}
+
+.number {
+  color: var(--landing-bronze);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapters {
+  display: grid;
+  gap: 1rem;
+  max-width: 43ch;
+}
+
+.controls + .chapters {
+  margin-block-start: 1rem;
+}
+
+.rail[data-ready] .chapter {
+  grid-area: 1 / 1;
+}
+
+.rail[data-ready] .chapter:not([data-active]) {
+  visibility: hidden;
+}
+
+.chapter h3 {
+  margin-block-end: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.chapter p {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail[data-ready]:not([data-scroll]) :is(.ticket, .ticketStub, .key, .home) {
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (min-width: 56rem) {
+  .stage {
+    position: sticky;
+    top: var(--site-header-offset);
+    display: grid;
+    min-height: var(--journey-screen);
+  }
+
+  .inner {
+    grid-template-areas: 'title art' 'reading art';
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    column-gap: 3rem;
+    padding-block: 3rem;
+  }
+
+  .heading {
+    align-self: end;
+    max-width: 13ch;
+    text-wrap: initial;
+  }
+
+  .art {
+    align-self: center;
+  }
+
+  .scene {
+    max-height: 26rem;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .controls button {
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding-inline: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .controls button svg {
+    display: block;
+    visibility: hidden;
+  }
+
+  .controls button:is(:hover, [aria-current='step']) svg {
+    visibility: visible;
+  }
+}

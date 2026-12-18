@@ -1,0 +1,707 @@
+.arrival-palace-scroll {
+  --aps-grotesk: var(--font-albert-sans), ui-sans-serif, system-ui, sans-serif;
+  --aps-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --aps-elfenbein: #f3ebe0;
+  --aps-gold: #c9a468;
+  --aps-nacht: #0a0705;
+  /* The near black the drive hands over to. A neutral grey with the smallest
+     lean towards warm, so it sits next to a dusk picture without turning
+     brown, and next to ivory type without turning blue. */
+  --aps-base: #141312;
+  --aps-base-high: #1d1c1a;
+  --aps-text-soft: rgba(243, 235, 224, 0.64);
+  position: relative;
+  width: 100%;
+  background: var(--aps-base);
+  color: var(--aps-elfenbein);
+  font-family: var(--aps-grotesk);
+  font-size: 16px;
+  line-height: 1.5;
+  /* The grain is layered over everything inside; this keeps its layer from
+     reaching into the page around the section. */
+  isolation: isolate;
+}
+.arrival-palace-scroll *,
+.arrival-palace-scroll *::before,
+.arrival-palace-scroll *::after { box-sizing: border-box; }
+
+/* The stretch of page the drive is scrubbed along. Long enough that each
+   line is held for a while and each stretch of film between them has room
+   to travel, short enough that nobody drives through the same gate twice.
+   Isolated, so the layering of frame and fade below stays inside it. */
+.arrival-palace-scroll .aps-segment {
+  position: relative;
+  height: 700svh;
+  background: var(--aps-base);
+  color: var(--aps-elfenbein);
+  isolation: isolate;
+}
+
+.arrival-palace-scroll .aps-frame {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Exactly the frame, no extra zoom while the film runs: cover already
+   enlarges the film on every screen wider than its file, and any scale on
+   top only adds softness. The zoom at the end grows from the door in the
+   middle arch, the point the camera was driving at. */
+.arrival-palace-scroll .aps-film {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  transform-origin: 50% 52%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.arrival-palace-scroll .aps-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(10, 7, 5, 0.3) 0%,
+      rgba(10, 7, 5, 0.23) 4.5%,
+      rgba(10, 7, 5, 0.168) 9%,
+      rgba(10, 7, 5, 0.117) 13.5%,
+      rgba(10, 7, 5, 0.075) 18%,
+      rgba(10, 7, 5, 0.042) 22.5%,
+      rgba(10, 7, 5, 0.019) 27%,
+      rgba(10, 7, 5, 0.005) 31.5%,
+      rgba(10, 7, 5, 0) 36%
+    ),
+    linear-gradient(
+      to top,
+      rgba(10, 7, 5, 0.6) 0%,
+      rgba(10, 7, 5, 0.46) 5.5%,
+      rgba(10, 7, 5, 0.34) 11%,
+      rgba(10, 7, 5, 0.235) 16.5%,
+      rgba(10, 7, 5, 0.15) 22%,
+      rgba(10, 7, 5, 0.084) 27.5%,
+      rgba(10, 7, 5, 0.038) 33%,
+      rgba(10, 7, 5, 0.01) 38.5%,
+      rgba(10, 7, 5, 0) 44%
+    ),
+    linear-gradient(
+      to right,
+      rgba(10, 7, 5, 0.4) 0%,
+      rgba(10, 7, 5, 0.306) 6%,
+      rgba(10, 7, 5, 0.225) 12%,
+      rgba(10, 7, 5, 0.156) 18%,
+      rgba(10, 7, 5, 0.1) 24%,
+      rgba(10, 7, 5, 0.056) 30%,
+      rgba(10, 7, 5, 0.025) 36%,
+      rgba(10, 7, 5, 0.006) 42%,
+      rgba(10, 7, 5, 0) 48%
+    );
+}
+
+.arrival-palace-scroll .aps-dusk {
+  position: absolute;
+  inset: 0;
+  background: var(--aps-nacht);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.arrival-palace-scroll .aps-grain-track {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.arrival-palace-scroll .aps-grain {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  /* The large viewport, so a phone whose toolbar has slid away still has
+     grain down to the bottom edge. */
+  height: 100vh;
+  height: 100lvh;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+
+.arrival-palace-scroll .aps-outro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 56svh;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 19, 18, 0) 0%,
+    rgba(20, 19, 18, 0.002) 5.88%,
+    rgba(20, 19, 18, 0.016) 11.75%,
+    rgba(20, 19, 18, 0.049) 17.63%,
+    rgba(20, 19, 18, 0.104) 23.5%,
+    rgba(20, 19, 18, 0.18) 29.38%,
+    rgba(20, 19, 18, 0.275) 35.25%,
+    rgba(20, 19, 18, 0.384) 41.13%,
+    rgba(20, 19, 18, 0.5) 47%,
+    rgba(20, 19, 18, 0.616) 52.88%,
+    rgba(20, 19, 18, 0.725) 58.75%,
+    rgba(20, 19, 18, 0.82) 64.63%,
+    rgba(20, 19, 18, 0.896) 70.5%,
+    rgba(20, 19, 18, 0.951) 76.38%,
+    rgba(20, 19, 18, 0.984) 82.25%,
+    rgba(20, 19, 18, 0.998) 88.13%,
+    rgb(20, 19, 18) 94%,
+    rgb(20, 19, 18) 100%
+  );
+}
+.arrival-palace-scroll .aps-outro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 4px;
+  background: var(--aps-base);
+}
+
+/* The site header stays above the film. Its controls sit along the lower edge. */
+.arrival-palace-scroll .aps-controls {
+  position: absolute;
+  inset: auto 6vw max(4svh, env(safe-area-inset-bottom, 0px)) 6vw;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.arrival-palace-scroll .aps-project-link,
+.arrival-palace-scroll .aps-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--aps-elfenbein);
+  transition: color 200ms ease;
+}
+.arrival-palace-scroll .aps-project-link svg {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border: 1px solid rgb(243 235 224 / 0.5);
+  border-radius: 50%;
+  transition: transform 250ms ease;
+}
+.arrival-palace-scroll .aps-project-link:hover svg { transform: translateY(3px); }
+.arrival-palace-scroll .aps-sound {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+.arrival-palace-scroll .aps-sound svg { width: 17px; height: 17px; }
+.arrival-palace-scroll .aps-credit {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  color: rgb(243 235 224 / 0.7);
+}
+
+/* What is already there on arrival comes in once, on load, by a keyframe on
+   an inner element: the loop owns the outer one, and it only ever lets
+   these go. The bar first, then the kicker, then the line. */
+.arrival-palace-scroll .aps-controls > :is(a, button) { animation: aps-rein 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+.arrival-palace-scroll .aps-rein {
+  display: inline-block;
+  animation: aps-rein 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+.arrival-palace-scroll .aps-title .aps-rein { animation-delay: 0.65s; }
+@keyframes aps-rein {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- The stage --------------------------------------------------------- */
+
+.arrival-palace-scroll .aps-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.arrival-palace-scroll .aps-stage > * { position: absolute; }
+
+.arrival-palace-scroll .aps-kicker {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(243, 235, 224, 0.7);
+}
+/* The two headlines are italic and the statement at the pool is not. Same
+   family, two voices: a headline announces, the statement is thought rather
+   than said, and the upright cut is the quieter of the two. */
+.arrival-palace-scroll .aps-title {
+  margin: 0.42em 0 0;
+  font-family: var(--aps-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(52px, 8.4vw, 124px);
+  max-width: none;
+  line-height: 0.94;
+  letter-spacing: -0.012em;
+  color: var(--aps-elfenbein);
+}
+
+/* Keep the title between the header and the film's opening horizon. */
+.arrival-palace-scroll .aps-opening {
+  inset-inline: 0;
+  top: calc((var(--home-header-height) + env(safe-area-inset-top, 0px) + 38svh) / 2);
+  transform: translateY(-50%);
+  text-align: center;
+  color: #291b14;
+}
+.arrival-palace-scroll .aps-opening .aps-title {
+  color: inherit;
+  font-size: min(9.2vw, 12.5svh, 9rem);
+  margin-top: 0.16em;
+  white-space: nowrap;
+}
+.arrival-palace-scroll .aps-opening .aps-kicker {
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.29em;
+}
+
+/* Centred and low, under the arch. By now the camera is passing through the
+   gate and the stone frames the view on both sides, so the line stands on
+   the axis the way a caption stands under a picture, over the dark water
+   rather than the lit courtyard above it. */
+.arrival-palace-scroll .aps-note {
+  left: 6vw;
+  right: 6vw;
+  bottom: 18svh;
+  text-align: center;
+  text-shadow: 0 2px 14px rgb(12 8 5 / 80%);
+}
+.arrival-palace-scroll .aps-note-location {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--aps-gold);
+}
+.arrival-palace-scroll .aps-note-text {
+  max-width: 24ch;
+  margin: 14px auto 0;
+  font-family: var(--aps-serif);
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.26;
+  color: var(--aps-elfenbein);
+  text-wrap: balance;
+}
+
+.arrival-palace-scroll .aps-statement {
+  left: 6vw;
+  right: 6vw;
+  top: 26svh;
+  max-width: 17ch;
+  margin: 0;
+  font-family: var(--aps-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 6.2vw, 94px);
+  line-height: 1.04;
+  letter-spacing: -0.008em;
+  color: var(--aps-elfenbein);
+  text-shadow: 0 2px 20px rgb(12 8 5 / 55%);
+}
+.arrival-palace-scroll .aps-statement span { display: block; }
+
+/* The place the statement stands in, said once and small, at the far edge
+   on the height of its first line: a label on the margin, not a second
+   thing to read. */
+.arrival-palace-scroll .aps-brand {
+  right: 6vw;
+  top: calc(26svh + 0.9em);
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--aps-elfenbein);
+}
+
+/* Centred at the end, because the end is the one frame that is symmetrical
+   from edge to edge: three arches, two lanterns, one axis. Set high, so the
+   black coming up from below never reaches the button. */
+.arrival-palace-scroll .aps-target {
+  left: 6vw;
+  right: 6vw;
+  top: 23svh;
+  text-align: center;
+}
+.arrival-palace-scroll .aps-target .aps-title {
+  max-width: none;
+  text-wrap: balance;
+}
+
+/* --- The button --------------------------------------------------------- */
+
+.arrival-palace-scroll .aps-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+  pointer-events: auto;
+}
+/* Round because it is round: a ring of type with an arrow standing in the
+   middle of it, not a label on a bar. It never changes size under the hand,
+   only its edge brightens. */
+.arrival-palace-scroll .aps-cta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  padding: 0;
+  border: 1px solid rgba(243, 235, 224, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--aps-elfenbein);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.5s ease, background-color 0.5s ease;
+}
+.arrival-palace-scroll .aps-cta:hover,
+.arrival-palace-scroll .aps-cta:focus-visible {
+  border-color: rgba(243, 235, 224, 0.85);
+  background-color: rgba(243, 235, 224, 0.07);
+}
+.arrival-palace-scroll .aps-ring {
+  position: absolute;
+  inset: 0;
+  animation: aps-dreht 34s linear infinite;
+}
+.arrival-palace-scroll .aps-ring svg { display: block; width: 100%; height: 100%; }
+.arrival-palace-scroll .aps-ring text {
+  font-family: var(--aps-grotesk);
+  font-size: 9.2px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  fill: rgba(243, 235, 224, 0.7);
+}
+.arrival-palace-scroll .aps-arrow { display: grid; place-items: center; }
+.arrival-palace-scroll .aps-arrow svg { width: 19px; height: 19px; }
+
+@keyframes aps-dreht {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Everything the loop moves starts invisible and is brought in by that same
+   loop. One writer per property, entrance included. */
+.arrival-palace-scroll [data-aps] { opacity: 0; visibility: hidden; }
+.arrival-palace-scroll .aps-controls,
+.arrival-palace-scroll .aps-opening [data-aps] { opacity: 1; visibility: visible; }
+
+/* --- The company ---------------------------------------------------------- */
+
+.arrival-palace-scroll .aps-intro {
+  scroll-margin-top: 0;
+  padding: clamp(104px, 11vw, 168px) 6vw clamp(136px, 15vw, 232px);
+  text-align: center;
+}
+.arrival-palace-scroll .aps-label {
+  display: block;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--aps-gold);
+}
+.arrival-palace-scroll .aps-intro-title {
+  max-width: 15ch;
+  margin: 30px auto 0;
+  font-family: var(--aps-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 5.4vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--aps-elfenbein);
+  text-wrap: balance;
+}
+/* The same family in its italic cut, so the emphasis changes the voice of
+   one word and not the typeface of the line. */
+.arrival-palace-scroll .aps-italic {
+  font-family: var(--aps-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+.arrival-palace-scroll .aps-intro-text {
+  max-width: 34rem;
+  margin: 40px auto 0;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.75;
+  color: var(--aps-text-soft);
+}
+/* The facts the film left out, on the same axis as the words above them. No
+   cards, no boxes, no rule: three short columns with a great deal of air
+   between them, each led by its one sign. */
+.arrival-palace-scroll .aps-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px clamp(48px, 8vw, 128px);
+  margin: clamp(64px, 7vw, 104px) 0 0;
+}
+
+.arrival-palace-scroll .aps-fact-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--aps-gold);
+}
+.arrival-palace-scroll .aps-fact-title svg { width: 15px; height: 15px; flex: none; }
+.arrival-palace-scroll .aps-fact-value {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--aps-serif);
+  font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1.2;
+  color: var(--aps-elfenbein);
+}
+.arrival-palace-scroll .aps-full svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.arrival-palace-scroll .aps-full:hover svg,
+.arrival-palace-scroll .aps-full:focus-visible svg { transform: translateX(3px); }
+
+/* --- Projects -------------------------------------------------------------- */
+
+.arrival-palace-scroll .aps-projects {
+  scroll-margin-top: 3rem;
+  background: linear-gradient(transparent 80%, var(--color-ink));
+  padding: 0 6vw clamp(136px, 15vw, 224px);
+}
+.arrival-palace-scroll .aps-projects-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px 48px;
+}
+.arrival-palace-scroll .aps-projects-title {
+  margin: 18px 0 0;
+  font-family: var(--aps-serif);
+  font-weight: 400;
+  font-size: clamp(34px, 3.7vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.008em;
+  color: var(--aps-elfenbein);
+  text-wrap: balance;
+}
+.arrival-palace-scroll .aps-full {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 20px 0 22px;
+  border-radius: 8px;
+  background: var(--aps-gold);
+  color: var(--aps-base);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.35s ease;
+}
+.arrival-palace-scroll .aps-full:hover,
+.arrival-palace-scroll .aps-full:focus-visible { background: #d6b47c; }
+.arrival-palace-scroll .aps-full:focus-visible {
+  outline: 1px solid var(--aps-gold);
+  outline-offset: 3px;
+}
+
+.arrival-palace-scroll .aps-raster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3.3vw, 52px);
+  margin: clamp(40px, 4vw, 68px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* The frame is the window, the picture behind it is taller than the window
+   and travels more slowly than the page. */
+.arrival-palace-scroll .aps-project-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--aps-base-high);
+}
+/* 120 percent of the frame, hung 10 percent above it. The scroll moves it by
+   7 percent of its own height, which is 8.4 percent of the frame, so the
+   travel stays inside the 10 percent it overhangs at either end and neither
+   edge of the picture ever shows. */
+.arrival-palace-scroll .aps-project-image img {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  display: block;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+}
+.arrival-palace-scroll .aps-project-category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--aps-gold);
+}
+.arrival-palace-scroll .aps-project { display: block; }
+.arrival-palace-scroll .aps-project-title svg {
+  color: var(--aps-gold);
+  transition: transform 250ms ease;
+}
+.arrival-palace-scroll .aps-project:hover .aps-project-title svg {
+  transform: translate(3px, -3px);
+}
+.arrival-palace-scroll .aps-project-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 0;
+  font-family: var(--aps-serif);
+  font-weight: 400;
+  font-size: clamp(26px, 2.2vw, 32px);
+  line-height: 1.1;
+  color: var(--aps-elfenbein);
+}
+.arrival-palace-scroll .aps-project-text {
+  max-width: 34ch;
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--aps-text-soft);
+}
+
+/* --- Narrow screens ----------------------------------------------------- */
+
+@media (max-width: 820px) {
+  .arrival-palace-scroll .aps-segment { height: 490svh; }
+  .arrival-palace-scroll .aps-outro { height: 46svh; }
+  .arrival-palace-scroll .aps-controls {
+    inset-inline: 7vw;
+    letter-spacing: 0.1em;
+    font-size: 10px;
+    gap: 8px;
+    bottom: max(3.5svh, env(safe-area-inset-bottom, 0px));
+  }
+  .arrival-palace-scroll .aps-credit {
+    display: block;
+    top: 100%;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+  .arrival-palace-scroll .aps-project-link,
+  .arrival-palace-scroll .aps-sound { gap: 7px; }
+  .arrival-palace-scroll .aps-project-link svg { width: 32px; height: 32px; padding: 7px; }
+  .arrival-palace-scroll .aps-title { font-size: clamp(42px, 13vw, 76px); }
+  .arrival-palace-scroll .aps-opening .aps-title { margin-top: 0.3em; }
+  .arrival-palace-scroll .aps-opening .aps-kicker { font-size: 10px; letter-spacing: 0.22em; }
+  .arrival-palace-scroll .aps-note { left: 7vw; right: 7vw; bottom: 20svh; }
+  .arrival-palace-scroll .aps-note-text { font-size: 22px; }
+  .arrival-palace-scroll .aps-statement {
+    left: 7vw;
+    right: 7vw;
+    top: 42svh;
+    max-width: none;
+    font-size: clamp(36px, 11.5vw, 68px);
+  }
+  /* Keep the location above its caption on narrower screens. */
+  .arrival-palace-scroll .aps-brand {
+    left: 7vw;
+    right: auto;
+    top: calc(42svh - 30px);
+    text-align: left;
+  }
+  .arrival-palace-scroll .aps-target { left: 7vw; right: 7vw; top: 32svh; }
+  .arrival-palace-scroll .aps-facts { flex-direction: column; gap: 34px; margin-top: 56px; }
+  .arrival-palace-scroll .aps-fact-value { margin-top: 10px; font-size: 22px; }
+  .arrival-palace-scroll .aps-cta-wrap { margin-top: 30px; }
+  .arrival-palace-scroll .aps-cta { width: 108px; height: 108px; }
+  .arrival-palace-scroll .aps-intro { padding-left: 7vw; padding-right: 7vw; }
+  .arrival-palace-scroll .aps-intro-title { margin-top: 24px; }
+  .arrival-palace-scroll .aps-intro-text { margin-top: 32px; }
+  .arrival-palace-scroll .aps-projects { padding-left: 7vw; padding-right: 7vw; }
+  .arrival-palace-scroll .aps-projects-title { max-width: 17ch; margin-top: 20px; }
+  .arrival-palace-scroll .aps-raster { grid-template-columns: 1fr; gap: 72px; }
+  .arrival-palace-scroll .aps-project-category { margin-top: 24px; }
+}
+
+@media (max-width: 360px) {
+  .arrival-palace-scroll .aps-controls { inset-inline: 5vw; font-size: 9px; letter-spacing: 0.06em; }
+}
+
+@media (max-height: 540px) {
+  .arrival-palace-scroll .aps-opening .aps-title { font-size: min(9.2vw, 9.5svh); margin-top: 0.15em; }
+  .arrival-palace-scroll .aps-opening .aps-kicker { font-size: 9px; }
+  .arrival-palace-scroll .aps-statement { top: 36svh; font-size: 11svh; }
+  .arrival-palace-scroll .aps-brand { top: calc(36svh - 28px); }
+  .arrival-palace-scroll .aps-target { top: 28svh; }
+  .arrival-palace-scroll .aps-target .aps-title { font-size: 12svh; margin-top: 0.18em; }
+  .arrival-palace-scroll .aps-cta-wrap { margin-top: 3svh; }
+  .arrival-palace-scroll .aps-cta { width: 24svh; height: 24svh; }
+  .arrival-palace-scroll .aps-note { bottom: 25svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival-palace-scroll .aps-segment { height: 100svh; }
+  .arrival-palace-scroll .aps-outro { height: 9svh; }
+  .arrival-palace-scroll .aps-dusk { opacity: 0.22; }
+  .arrival-palace-scroll .aps-ring,
+  .arrival-palace-scroll .aps-controls > *,
+  .arrival-palace-scroll .aps-rein { animation: none; }
+  .arrival-palace-scroll .aps-project-image img { top: 0; height: 100%; }
+  .arrival-palace-scroll :is(.aps-intro, .aps-projects) [style] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Keep the first frame and the project descriptions available without JavaScript. */
+html:not(.js) .arrival-palace-scroll .aps-segment { height: 100svh; }
+html:not(.js) .arrival-palace-scroll .aps-sound { display: none; }
+html:not(.js) .arrival-palace-scroll :is(.aps-intro, .aps-projects) [style] {
+  opacity: 1 !important;
+  transform: none !important;
+}
